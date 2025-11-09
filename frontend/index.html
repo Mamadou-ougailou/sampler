@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Sampler 4×4 — GUI + Headless + MIDI select (C2 mapping)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h1>Sampler 4×4 — One-shots batterie</h1>
+ <div class="sections">
+  <div class="grid" id="grid"></div>
+  <div id="section2">
+  <div style="margin-top:10px;">
+    <h3>Presets (par catégorie)</h3>
+    <div id="presetMenus"></div>
+  </div>
+
+  <div class="row" style="margin-top:6px">
+    <button class="btn" id="btnAll">Charger tout (GUI)</button>
+    <span id="globalStatus" style="color:#9ca3af"></span>
+  </div>
+
+  <div class="row" style="margin-top:6px">
+    <button class="btn" id="midiEnableBtn">Activer MIDI (GUI)</button>
+    <label for="midiInput" style="color:#9ca3af">Entrée MIDI :</label>
+    <select id="midiInput" disabled><option>(aucune)</option></select>
+    <span id="midiStatus" style="color:#9ca3af"></span>
+  </div>
+
+
+  <div style="margin-top:12px;">
+    <h3>Waveform</h3>
+    <canvas id="waveformCanvas" width="800" height="120" style="width:100%;max-width:800px;border:1px solid #ddd;background:#111"></canvas>
+  </div></div>
+ </div>
+  
+
+  <div class="panel">
+    <h2>Test headless (sans GUI)</h2>
+    <p>Charge en parallèle, loggue la progression, et joue automatiquement le premier sample prêt.</p>
+    <div class="row">
+      <button class="btn" id="btnHeadless">Démarrer test headless</button>
+      <span id="headlessStatus" style="color:#9ca3af"></span>
+    </div>
+    <pre class="log" id="headlessLog"></pre>
+  </div>
+
+  <div class="panel">
+    <h2>Test headless + MIDI (sans pads)</h2>
+    <p>Charge <b>tous</b> les samples et les rend jouables via un <b>device MIDI</b> (mapping C2 → 16 notes).</p>
+    <div class="row">
+      <button class="btn" id="midiEnableBtnHL">Activer MIDI (headless)</button>
+      <label for="midiInputHL" style="color:#9ca3af">Entrée MIDI :</label>
+      <select id="midiInputHL" disabled><option>(aucune)</option></select>
+      <button class="btn" id="btnHeadlessMIDI" disabled>Démarrer headless + MIDI</button>
+      <span id="headlessMIDIStatus" style="color:#9ca3af"></span>
+    </div>
+    <pre class="log" id="headlessMIDILog"></pre>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
